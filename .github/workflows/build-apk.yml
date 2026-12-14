@@ -27,6 +27,10 @@ jobs:
       - name: Extract project
         run: unzip -o NetBoost_ML_GitHub_Actions_Ready.zip -d .
 
+      - name: Fix Java Kotlin compatibility
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
+
       - name: Build APK
         run: gradle --no-daemon assembleDebug
 
